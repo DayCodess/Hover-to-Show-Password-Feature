@@ -1,0 +1,73 @@
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #0f0f0f, #1a1a1a);
+  font-family: "Poppins", sans-serif;
+}
+.vault {
+  position: relative;
+  width: 320px;
+  height: 120px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(0, 255, 170, 0.4);
+  transition: 0.4s;
+}
+.vault:hover {
+  box-shadow: 0 0 50px rgba(255, 0, 130, 0.6);
+}
+/* Glass crack split */
+.left, .right {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  transition: 0.6s ease;
+}
+.left { 
+  left: 0; 
+  border-right: 1px solid rgba(255, 255, 255, 0.2); 
+}
+.right { 
+  right: 0; 
+  border-left: 1px solid rgba(255, 255, 255, 0.2); 
+}
+.vault:hover .left {
+  transform: translateX(-100%) rotate(-10deg);
+}
+.vault:hover .right {
+  transform: translateX(100%) rotate(10deg);
+}
+/* Hidden password */
+.password {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateY(30px);
+  font-size: 20px;
+  font-weight: bold;
+  color: #00ffcc;
+  opacity: 0;
+  transition: 0.6s ease 0.2s;
+  text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc;
+}
+.vault:hover .password {
+  transform: translate(-50%, -50%) translateY(0);
+  opacity: 1;
+  color: #ff0099;
+  text-shadow: 0 0 12px #ff0099, 0 0 24px #ff0099;
+}
+.title {
+  text-align: center;
+  color: #eee;
+  margin-bottom: 20px;
+  font-size: 22px;
+  letter-spacing: 1px;
+}
